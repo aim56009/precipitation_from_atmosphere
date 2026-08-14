@@ -1,0 +1,26 @@
+# Local path configuration
+config_local.py
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Data and model files - distributed via Zenodo, see README
+*.nc
+*.pth
+*.pt
+*.npz
+*.npy
+*.state
+
+# Figures
+*.pdf
+*.png
+
+# Logs
+wandb/
+*.out
+*.err
+slurm-*.out

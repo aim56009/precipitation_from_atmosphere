@@ -1,0 +1,17 @@
+#
+# CDO grid description for the 1x1 degree target grid.
+#
+gridtype  = lonlat
+gridsize  = 65160
+xsize     = 360
+ysize     = 181
+xname     = longitude
+xlongname = "longitude"
+xunits    = "degrees_east"
+yname     = latitude
+ylongname = "latitude"
+yunits    = "degrees_north"
+xfirst    = 0
+xinc      = 1
+yfirst    = 90
+yinc      = -1
