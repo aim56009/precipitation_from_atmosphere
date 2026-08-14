@@ -29,9 +29,13 @@ export PRECIP_DATA_ROOT=/your/data/directory
 All paths are derived from this in `config.py`.
 
 
+**Code archive**:
+
+> https://doi.org/10.5281/zenodo.21935443
+
 **Trained model weights**:
 
-> [ZENODO DOI]
+> https://doi.org/10.5281/zenodo.21935616
 
 
 ## Attribution
