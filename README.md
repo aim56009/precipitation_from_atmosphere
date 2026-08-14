@@ -1,5 +1,3 @@
-# Precipitation downscaling with a conditional diffusion model
-
 Code for
 
 > **Generating realistic global precipitation fields from modelled atmospheric circulation**

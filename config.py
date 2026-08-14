@@ -17,7 +17,7 @@ individual entries, for example
 
 `config_local.py` is not tracked in git.
 
-Expected layout under DATA_ROOT (see 01_preprocessing/README.md for how the
+Expected layout under DATA_ROOT (see preprocessing/README.md for how the
 input fields are produced):
 
     DATA_ROOT/
@@ -25,10 +25,10 @@ input fields are produced):
       1degree/gfdl/               GFDL-ESM4, regridded to 1 deg
       1degree/mpi/                MPI-ESM1-2-HR, regridded to 1 deg
       025degree/                  ERA5 precipitation at 0.25 deg
-      models/                     model checkpoints (02_training)
-      UNET_output/                regression model output (04_inference)
-      QM_UNET/                    bias corrected output (03_bias_correction)
-      DM/                         diffusion model output (04_inference)
+      models/                     model checkpoints (training)
+      UNET_output/                regression model output (inference)
+      QM_UNET/                    bias corrected output (bias_correction)
+      DM/                         diffusion model output (inference)
 """
 
 import os
@@ -41,7 +41,7 @@ from pathlib import Path
 DATA_ROOT = Path(os.environ.get("PRECIP_DATA_ROOT", "/path/to/data"))
 
 # ---------------------------------------------------------------------------
-# Input fields (output of 01_preprocessing)
+# Input fields (output of preprocessing)
 # ---------------------------------------------------------------------------
 
 INPUT_DATA = DATA_ROOT
@@ -54,7 +54,7 @@ MPI_HIST_1DEG = INPUT_DATA / "1degree" / "mpi" / "mpi_hist"
 MPI_SSP370_1DEG = INPUT_DATA / "1degree" / "mpi" / "mpi_ssp370"
 
 # ---------------------------------------------------------------------------
-# Model checkpoints (02_training)
+# Model checkpoints (training)
 # ---------------------------------------------------------------------------
 
 MODEL_ROOT = DATA_ROOT / "models"
@@ -63,19 +63,19 @@ DM_CHECKPOINTS = MODEL_ROOT / "DM_bs1_s1000"    # diffusion model
 UNET_CHECKPOINTS = MODEL_ROOT / "unet_SHUM"     # regression model
 
 # ---------------------------------------------------------------------------
-# Regression model output (04_inference/unet_inference)
+# Regression model output (inference/unet_inference)
 # ---------------------------------------------------------------------------
 
 UNET_OUTPUT = DATA_ROOT / "UNET_output"
 
 # ---------------------------------------------------------------------------
-# Bias corrected output (03_bias_correction)
+# Bias corrected output (bias_correction)
 # ---------------------------------------------------------------------------
 
 QM_OUTPUT = DATA_ROOT / "QM_UNET"
 
 # ---------------------------------------------------------------------------
-# Diffusion model output (04_inference/dm_inference)
+# Diffusion model output (inference/dm_inference)
 #
 # One directory per dataset. The directory names encode the sampling settings
 # used for the paper: t1000 training noise steps, s25 or s100 sampling steps,
@@ -95,7 +95,7 @@ PSD_OUTPUT = DM_OUTPUT / "PSD_DM"           # precomputed spectral densities
 CRPS_OUTPUT = DM_OUTPUT / "crps"            # precomputed CRPS fields
 
 # ---------------------------------------------------------------------------
-# Precomputed percentile thresholds (05_evaluation)
+# Precomputed percentile thresholds (evaluation)
 # ---------------------------------------------------------------------------
 
 THRESHOLD_DIR = DATA_ROOT / "thresholds"
